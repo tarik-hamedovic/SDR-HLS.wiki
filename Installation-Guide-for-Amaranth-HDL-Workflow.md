@@ -5,6 +5,8 @@ This guide provides two methods for setting up the tools required for the Amaran
 
 While Amaranth is primarily a Python library that can be easily installed via pip, utilizing it effectively for FPGA development involves additional tools that are not Python libraries. These tools handle the three main stages required to place RTL (Register-Transfer Level) code onto an FPGA: synthesis, placement and routing, and bitstream programming. It should be noted that Amaranth has the possiblity of using different toolchains for the same FPGA vendor, for example it can use Vivado tools for synthesis and pnr or use open-source tools. I'll give a a short overview for the open-source tools.
 
+At the end the setup used for a commercial FPGA Vendor will be shown with special emphasis on the Xilinx Vivado toolchain. [Here](https://github.com/TarikHamedovic/SDR-HLS/wiki/Installation-Guide-for-Amaranth-HDL-Workflow/_edit#xilinx-vivado) is the link to the section.
+
 1. **Synthesis:** The universal tool for this step is [Yosys](https://github.com/YosysHQ/yosys), which synthesizes RTL code into a gate-level netlist.
 
 2. **Placement and Routing:** This process varies depending on the FPGA vendor, but a common tool for many FPGAs is [nextpnr](https://github.com/YosysHQ/nextpnr). `Nextpnr` handles the conversion of a synthesized netlist into a layout that can be programmed onto the FPGA.
@@ -34,10 +36,10 @@ Benefits of Using OSS CAD Suite:
 * Easy to update or remove specific tools as needed.
 
 
-## Step 1: Create a Designated Folder
+## Create a Designated Folder
 
 Create a folder to store all the tools. This folder will be used for the `OSS CAD Suite` installation and, optionally, for installing tools individually. It is recommended to clone this repository in the designated folder using `git clone`.
-### Step 2: Install the `OSS CAD Suite`
+### Install the `OSS CAD Suite`
 
 **Note:** If using `WSL` or Linux OS run `sudo apt update && sudo apt upgrade -y` before doing all of these next steps.
 
@@ -90,7 +92,7 @@ python --version
 yosys --version
 ...
 ```
-## Step 3: Running a Blinky Example
+## Running a Blinky Example
 
 1. Set the environment using the command as explained above.
 
@@ -193,7 +195,7 @@ This method is more complex and time-consuming, but it offers the advantage of i
 
 Detailed Amaranth Installation can be found [here](https://amaranth-lang.org/docs/amaranth/latest/install.html). If using other distributions take a look at the Installation guide.
 
-### Step 1: Installing prerequisites
+### Installing prerequisites
 First off it is recommended to upgrade `pip`, which is a Python package installer tool with the following command:
 
 * For Windows:
@@ -210,7 +212,7 @@ Before continuing, make sure you have the latest version of [pip](https://pip.py
 ```
 pip3 install --user --upgrade pip
 ```
-### Step: Installing Amaranth
+### Installing Amaranth
 To install the latest version of Amaranth run the following command:
 
 ```
@@ -223,9 +225,73 @@ To be able to use Amaranth with a FPGA board, it is needed to have [amaranth-boa
 ```
 pip3 install --user 'amaranth-boards @ git+https://github.com/amaranth-lang/amaranth-boards.git'
 ```
+## Open-Source FPGA Tools
 
-## Yosys install
+### Yosys installation
+Yosys Installation Details can be found [here](https://github.com/YosysHQ/yosys?tab=readme-ov-file#building-from-source).
 
-### Installing prerequisites
-* For Windows:
-For this [Cygwin](https://www.cygwin.com/) is needed. And that is easily done by running [setup-x86_64.exe](https://www.cygwin.com/setup-x86_64.exe).
+### Nextpnr installation
+Nextpnr installation details can be found [here](https://github.com/YosysHQ/nextpnr).
+
+**Note:** Different FPGA Vendors require also installation of added tools with `nextpnr`, read the installation carefully that is specific to the FPGA vendor you are using.
+
+### OpenFPGALoader installation
+OpenFPGALoader can be installed following the instructions found [here](https://github.com/trabucayre/openFPGALoader) on the official github repository, it is very simple to install on Linux, but Windows is a bit more complex. Follow the steps done in this [tutorial](https://fpga.mit.edu/6205/F22/documentation/openFPGA).
+
+# Commercial FPGA Tools
+
+Setting up a commercial tool for a specific FPGA Vendor is the simple. You just need to download that specific tool and export its path accordingly, whether it be Windows or Linux, so that Amaranth can access the tool from the terminal(CMD or Linux terminal).
+
+**Note: ** Amaranth needs to be installed individually, so before advancing do [these](https://github.com/TarikHamedovic/SDR-HLS/wiki/Installation-Guide-for-Amaranth-HDL-Workflow/_edit#amaranth-install) steps.
+
+## Xilinx Vivado
+
+Everything important about setting up Amaranth with Vivado is located [here](https://amaranth-lang.org/docs/amaranth/latest/platform/xilinx.html).
+
+### Vivado installation
+
+Install Vivado from this [link](https://www.xilinx.com/support/download.html) for your OS.
+
+### Running a Blinky example
+
+Navigate to the Blinky folder:
+```
+cd SDR-HLS/2.HLSImplementation/Examples/Blinky
+```
+
+Run the example for one of the supported boards you can find in [amaranth-boards](https://github.com/amaranth-lang/amaranth-boards/tree/main/amaranth_boards) using this command:
+```
+python3 Blinky.py -b -p amaranth_boards.arty_a7.ArtyA7_35Platform
+``` 
+
+This command runs synthesis and place and route using Xilinx Vivado. You can also use it with Xilinx ISE, Symbiflow and XRay Toolchain all explained in the Amaranth Xilinx platform section.
+
+# Interesting Amaranth Projects:
+
+* [Litex](https://github.com/enjoy-digital/litex): A flexible and open-source hardware description library for constructing and controlling FPGA SoCs. Useful for creating custom FPGA-based systems, including soft-core CPUs and peripherals.
+
+* [CFU-Playground](https://github.com/google/CFU-Playground): A framework developed by Google to design, test, and optimize custom function units (CFUs) for TensorFlow Lite Micro. Aimed at enhancing machine learning model performance on FPGAs.
+
+* [minerva-cpu](https://github.com/minerva-cpu/minerva): An open-source RISC-V CPU core written in Python using the Amaranth HDL (formerly nMigen). This project is intended for educational purposes and as a base for experimentation.
+
+* [learn-fpga-amaranth](https://github.com/bl0x/learn-fpga-amaranth): A repository focused on teaching FPGA programming using Amaranth HDL, covering a range of tutorials and example projects.
+
+* [luna](https://github.com/greatscottgadgets/luna): A USB stack and hardware development framework for FPGAs, enabling the creation of custom USB peripherals and hosts. It is designed for high-performance and low-latency USB development.
+
+* [icebreaker-amaranth-examples](https://github.com/icebreaker-fpga/icebreaker-amaranth-examples): Examples and demos using Amaranth HDL for the iCEBreaker FPGA development board, covering basic to advanced FPGA concepts.
+
+* [amaranth-farm](https://github.com/amaranth-farm/amlib): A collection of libraries and reusable modules for Amaranth HDL, designed to extend its capabilities with various hardware blocks, peripherals, and utilities.
+
+* [mtkcpu](https://github.com/bieganski/mtkcpu?tab=readme-ov-file): A project that implements a CPU core and various peripherals, focusing on creating a system-level design using Amaranth HDL.
+
+* [hexastorm](https://github.com/hstarmans/hexastorm): A project focused on FPGA-based hardware development, particularly in relation to digital signal processing (DSP) applications.
+
+* [rv-thunder](https://github.com/merledu/rv-thunder.git): A repository for a RISC-V-based project, which may include CPU cores, peripherals, and other hardware components.
+
+* [amaranth-examples](https://github.com/adamgreig/amaranth-examples?tab=readme-ov-file): A collection of examples demonstrating how to use Amaranth HDL for various digital designs, ranging from basic modules to more complex systems.
+
+* [ECP5-PCIE](https://github.com/ECP5-PCIe/ECP5-PCIe): A repository providing a PCIe implementation targeting the ECP5 FPGA series, offering hardware and software tools for developing PCIe-enabled FPGA applications.
+
+* [amranth-rfcs](https://github.com/amaranth-lang/rfcs): The repository for Requests for Comments (RFCs) related to the Amaranth HDL, where community members propose and discuss changes or additions to the language.
+
+* [dsp-sandbox](https://github.com/mndza/dsp_sandbox/tree/main): A collection of digital signal processing (DSP) projects and experiments using Amaranth HDL, aimed at exploring different DSP algorithms and architectures on FPGA platforms.
