@@ -1,5 +1,3 @@
-# Installation Guide for Amaranth HDL Workflow
-
 This guide provides two methods for setting up the tools required for the Amaranth HDL workflow:
 
 1. **Using the OSS CAD Suite** – a comprehensive, pre-packaged set of open-source tools.
@@ -26,7 +24,7 @@ Overall, these tools complement Amaranth by covering the complete FPGA developme
 
 This guide provides installation instructions for both Linux (Ubuntu 22.04 LTS) and Windows. Linux can be run directly as the primary operating system on a computer or through Windows using `Windows Subsystem for Linux (WSL)` or `VirtualBox`. The guide covers all three approaches. Running a standard Linux distribution or using `VirtualBox` is straightforward and does not require any additional steps. However, using `WSL` involves some extra steps, which are outlined in this guide.
 
-## Method 1: Using the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)
+# Method 1: Using the [OSS CAD Suite](https://github.com/YosysHQ/oss-cad-suite-build)
 
 The `OSS CAD Suite` is a binary distribution that includes a wide range of open-source tools for digital logic design, such as RTL synthesis, formal hardware verification, place & route, FPGA programming, and testing. It supports multiple hardware description languages (HDLs), including Verilog, Migen, and Amaranth.
 Benefits of Using OSS CAD Suite:
@@ -36,7 +34,7 @@ Benefits of Using OSS CAD Suite:
 * Easy to update or remove specific tools as needed.
 
 
-### Step 1: Create a Designated Folder
+## Step 1: Create a Designated Folder
 
 Create a folder to store all the tools. This folder will be used for the `OSS CAD Suite` installation and, optionally, for installing tools individually. It is recommended to clone this repository in the designated folder using `git clone`.
 ### Step 2: Install the `OSS CAD Suite`
@@ -92,7 +90,7 @@ python --version
 yosys --version
 ...
 ```
-### Step 3: Running a Blinky Example
+## Step 3: Running a Blinky Example
 
 1. Set the environment using the command as explained above.
 
@@ -124,9 +122,9 @@ yosys --version
    python3 Blinky.py -h
    ```
 
-### Issues/Added Steps for Programming the Board
+## Issues/Added Steps for Programming the Board
 _________________________________________________________________________________________________________
-#### Zadig Installation and Setting the Drivers for Windows or WSL
+### Zadig Installation and Setting the Drivers for Windows or WSL
 
 If programming doesn't work, you may need to install a driver using Zadig.
 
@@ -144,7 +142,7 @@ If programming doesn't work, you may need to install a driver using Zadig.
 
 The picture above shows how the window should look like, where you replace the driver with WinUSB driver.
 
-#### Programming the board through WSL
+### Programming the board through WSL
 To program the board using WSL instead of a Linux OS directly on the computer, additional steps are needed:
 1. Install the [usbipd](https://github.com/dorssel/usbipd-win/releases) tool:
    * Go to the latest release page for the `usbipd-win` project.
@@ -184,18 +182,18 @@ sudo chmod 666 /dev/bus/usb/00x
 ```
 Now you can program the board using `openFPGALoader` or another tool that can program that specific board.
 
-#### Troubleshooting possible problems
+### Troubleshooting possible problems
 _________________________________________________________________________________________________________________________
 If you are having problems with any of the tools from `OSS CAD Suite`, try deleting the binary executable from the `OSS CAD Suite` folder and installing the tool individually but while the environment is still set. The installing of some individual tools will be discussed in the next part.
 
-## Method 2: Installing all of the tools individually.
+# Method 2: Installing all of the tools individually.
 This method is more complex and time-consuming, but it offers the advantage of installing only the necessary tools on your PC. Additionally, this approach allows you to install the tools separately from the `OSS CAD Suite` binary distribution, which can be useful if certain tools are not functioning correctly and you want to try a different version.
 
-### Amaranth install
+## Amaranth install
 
 Detailed Amaranth Installation can be found [here](https://amaranth-lang.org/docs/amaranth/latest/install.html). If using other distributions take a look at the Installation guide.
 
-#### Step 1: Installing prerequisites
+### Step 1: Installing prerequisites
 First off it is recommended to upgrade `pip`, which is a Python package installer tool with the following command:
 
 * For Windows:
@@ -212,24 +210,22 @@ Before continuing, make sure you have the latest version of [pip](https://pip.py
 ```
 pip3 install --user --upgrade pip
 ```
-#### Step: Installing Amaranth
+### Step: Installing Amaranth
 To install the latest version of Amaranth run the following command:
 
 ```
 pip3 install --user 'amaranth[builtin-yosys] @ git+https://github.com/amaranth-lang/amaranth.git'
 ```
 
-#### Installing Amaranth Boards
+### Installing Amaranth Boards
 To be able to use Amaranth with a FPGA board, it is needed to have [amaranth-boards](https://github.com/amaranth-lang/amaranth-boards) installed with the following command:
 
 ```
 pip3 install --user 'amaranth-boards @ git+https://github.com/amaranth-lang/amaranth-boards.git'
 ```
 
-### Yosys install
+## Yosys install
 
-#### Installing prerequisites
+### Installing prerequisites
 * For Windows:
 For this [Cygwin](https://www.cygwin.com/) is needed. And that is easily done by running [setup-x86_64.exe](https://www.cygwin.com/setup-x86_64.exe).
-
-
