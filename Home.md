@@ -56,10 +56,10 @@ Once the environment is correctly set up, you will see `[OSS-CAD-SUITE]` before 
 
 Run the following commands in the terminal to check if the environment is functioning correctly:
 ```
-    python --version
-    yosys --version
+python --version
+yosys --version
 ```
-#### Running a Blinky Example
+### Step 3: Running a Blinky Example
 
 1. Set the environment using the command as explained above.
 
@@ -87,22 +87,24 @@ Run the following commands in the terminal to check if the environment is functi
    ```
    python3 Blinky.py -h
    ```
-#### Zadig Installation and Setting the Drivers for Windows or WSL
+### Step 4(For Windows and WSL): Zadig Installation and Setting the Drivers for Windows or WSL
 
-If programming does not work, you may need to install a driver using Zadig (specific for Windows or Linux on WSL).
+If programming doesn't work, you may need to install a driver using Zadig (specific for Windows or Linux on WSL).
 
-1. Download Zadig from this link.
+1. Download Zadig from this [link](https://zadig.akeo.ie/).
 2. Connect your FPGA board directly to the USB port (do not use a USB hub).
 3. Open Zadig:
-      * Go to Options in the toolbar and select List All Devices.
+      * Select `Options` in the toolbar and select `List All Devices`.
+      * Deselect `Ignore Hubs or Composite Parents`
       * Find your FPGA board in the list of devices.
-      * Choose WinUSB as the driver (if that does not work, try libusb).
+      * Choose `WinUSB` as the driver (if that does not work, try libusb).
       * Click Replace Driver.
-
+      * Wait for it to finish replacing the driver and exit Zadig
 #### Troubleshooting Programming Issues
 
-If the Blinky example still does not work, consider installing openFPGALoader separately following this tutorial.
-WSL Programming the FPGA Board
+If the Blinky example still does not work, consider installing openFPGALoader separately following this [tutorial](https://fpga.mit.edu/6205/F23/documentation/openFPGA).
+
+#### WSL - Programming the FPGA Board
 
 To program the board using WSL instead of a Linux OS directly on the computer, additional steps are needed:
 
