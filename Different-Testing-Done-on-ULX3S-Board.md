@@ -10,7 +10,7 @@ In this Verilog code, the signal received at the _lvds_p_ pin, which is declared
 
 By applying an external voltage source to the positive and negative _LVDS_ pins, the behavior of the _LVDS_ output can be verified. When a positive differential voltage of +100mV is applied, the _LVDS_ output is confirmed to be high, resulting in 3.3V. Conversely, when a negative differential voltage of -100mV is applied, the output is low, corresponding to 0V.
 
-# Analog to Digital Converter Testing
+## Analog to Digital Converter Testing
 
 After successfully testing the _LVDS_ pins, attention shifted to testing the _ADC_. Since the design uses a sigma-delta ADC, it underwent a similar validation. Lattice provides an [AppNote](https://www.latticesemi.com/products/designsoftwareandip/intellectualproperty/referencedesigns/referencedesign03/simplesigmadeltaadc) for implementing a _Sigma-Delta ADC_ design using _LVDS_ pins. The code from this AppNote was utilized in the design, with the only addition being a _PWM_ block. This block uses the digital output of the _Sigma-Delta ADC_ to control the duty cycle. The following results will be shown below.
 
